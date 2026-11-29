@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-ink-950 text-slate-200 font-body antialiased overflow-x-hidden;
+  }
+  ::selection {
+    @apply bg-violet-glow/40 text-white;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-violet-glow/60 to-cyan-glow/60 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-violet-glow to-cyan-glow;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-violet-glow via-fuchsia-400 to-cyan-glow bg-clip-text text-transparent;
+  }
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-cyan-glow to-violet-glow bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
+  }
+  .glass-hover {
+    @apply transition-all duration-500 hover:border-violet-glow/40 hover:bg-white/[0.06];
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.2), 0 0 40px -8px rgba(168, 85, 247, 0.5);
+  }
+  .section-pad {
+    @apply px-6 md:px-10 lg:px-20 py-24 md:py-32;
+  }
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
