@@ -14,8 +14,10 @@ import { Contact } from '@/sections/Contact';
 const CinematicIntro = lazy(() =>
   import('@/components/CinematicIntro').then((m) => ({ default: m.CinematicIntro }))
 );
-const DigitalDesk = lazy(() =>
-  import('@/components/DigitalDesk').then((m) => ({ default: m.DigitalDesk }))
+const UniverseExperience = lazy(() =>
+  import('@/components/universe/UniverseExperience').then((m) => ({
+    default: m.UniverseExperience,
+  }))
 );
 
 function Loader({ label }: { label: string }) {
@@ -34,7 +36,7 @@ function Loader({ label }: { label: string }) {
   );
 }
 
-type View = 'intro' | 'home' | 'desk';
+type View = 'intro' | 'universe' | 'classic';
 
 export default function App() {
   const [view, setView] = useState<View>('intro');
@@ -43,22 +45,22 @@ export default function App() {
     <div className="relative min-h-screen">
       {view === 'intro' && (
         <Suspense fallback={<Loader label="Loading the universe…" />}>
-          <CinematicIntro onEnter={() => setView('home')} />
+          <CinematicIntro onEnter={() => setView('universe')} />
         </Suspense>
       )}
 
-      {view === 'desk' && (
-        <Suspense fallback={<Loader label="Loading the digital desk…" />}>
-          <DigitalDesk onBackHome={() => setView('home')} />
+      {view === 'universe' && (
+        <Suspense fallback={<Loader label="Entering ASMA Island…" />}>
+          <UniverseExperience onSwitchClassic={() => setView('classic')} />
         </Suspense>
       )}
 
-      {/* Homepage is always mounted; hidden during intro/desk to preserve state */}
-      <div className={view === 'home' ? 'block' : 'hidden'}>
+      {/* Classic 2D portfolio fallback */}
+      <div className={view === 'classic' ? 'block' : 'hidden'}>
         <AnimatedBackground />
-        <Navbar onOpenDesk={() => setView('desk')} />
+        <Navbar onOpenDesk={() => setView('universe')} />
         <main>
-          <Hero onOpenDesk={() => setView('desk')} />
+          <Hero onOpenDesk={() => setView('universe')} />
           <About />
           <Skills />
           <Projects />

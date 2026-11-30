@@ -1,4 +1,4 @@
-import { X, ArrowLeft, Download, ExternalLink, MapPin, Mail, Monitor, Cpu, Code2, Trophy, Phone, FileText, BadgeCheck } from 'lucide-react';
+import { X, ArrowLeft, Download, ExternalLink, MapPin, Mail, Monitor, Cpu, Code2, Trophy, Phone, FileText, BadgeCheck, GraduationCap } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { DeskTargetId } from '@/three/InteractiveObject';
 import {
@@ -9,6 +9,7 @@ import {
   PROJECTS,
   ACHIEVEMENTS,
   CERTIFICATIONS,
+  EDUCATION,
   SOCIAL_LINKS,
   isConfiguredEmail,
   isConfiguredUrl,
@@ -41,14 +42,34 @@ function AboutPanel() {
   );
 }
 
-function SkillsPanel() {
+function SkillsPanel({ activeIndex }: { activeIndex?: number }) {
+  const ordered =
+    activeIndex !== undefined && SKILL_GROUPS[activeIndex]
+      ? [
+          { group: SKILL_GROUPS[activeIndex], idx: activeIndex, featured: true },
+          ...SKILL_GROUPS.map((group, idx) => ({ group, idx, featured: false })).filter(
+            (item) => item.idx !== activeIndex
+          ),
+        ]
+      : SKILL_GROUPS.map((group, idx) => ({ group, idx, featured: false }));
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {SKILL_GROUPS.map((g) => (
-        <div key={g.title} className="glass rounded-xl p-4">
+      {ordered.map(({ group: g, featured }) => (
+        <div
+          key={g.title}
+          className={`glass rounded-xl p-4 ${
+            featured ? 'sm:col-span-2 border-cyan-glow/40 bg-cyan-glow/[0.06]' : ''
+          }`}
+        >
           <div className="flex items-center gap-2 mb-2">
             <g.icon size={16} className="text-cyan-glow" />
             <h4 className="font-display text-sm font-semibold text-white">{g.title}</h4>
+            {featured && (
+              <span className="ml-auto font-mono text-[10px] uppercase tracking-widest text-cyan-glow">
+                Selected Tower
+              </span>
+            )}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {g.skills.map((s) => (
@@ -66,28 +87,75 @@ function SkillsPanel() {
   );
 }
 
-function ProjectsPanel() {
+function ProjectsPanel({ activeIndex }: { activeIndex?: number }) {
+  const ordered =
+    activeIndex !== undefined && PROJECTS[activeIndex]
+      ? [
+          { project: PROJECTS[activeIndex], idx: activeIndex, featured: true },
+          ...PROJECTS.map((project, idx) => ({ project, idx, featured: false })).filter(
+            (item) => item.idx !== activeIndex
+          ),
+        ]
+      : PROJECTS.map((project, idx) => ({ project, idx, featured: false }));
+
   return (
     <div className="space-y-3">
-      {PROJECTS.map((p) => (
-        <div key={p.title} className="glass rounded-xl p-4">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-glow">
-            {p.category}
-          </p>
-          <h4 className="font-display text-base font-semibold text-white mt-1">{p.title}</h4>
-          <p className="text-slate-400 text-xs mt-1.5 leading-relaxed">{p.description}</p>
-          <div className="flex flex-wrap gap-1.5 mt-2.5">
-            {p.tags.map((t) => (
-              <span
-                key={t}
-                className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-300"
-              >
-                {t}
-              </span>
-            ))}
+      {ordered.map(({ project: p, idx, featured }) => {
+        const isMastiQ = idx === 0;
+        return (
+          <div
+            key={p.title}
+            className={`glass rounded-xl p-4 ${
+              featured ? 'border-violet-glow/50 bg-violet-glow/[0.07]' : ''
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-glow">
+                {p.category}
+              </p>
+              {featured && (
+                <span className="font-mono text-[10px] uppercase tracking-widest text-violet-glow">
+                  Selected Building
+                </span>
+              )}
+            </div>
+            <h4 className="font-display text-base font-semibold text-white mt-1">{p.title}</h4>
+            <p className="text-slate-300 text-xs mt-1.5 leading-relaxed">{p.description}</p>
+
+            {isMastiQ && (
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                <div className="rounded-lg border border-violet-glow/25 bg-violet-glow/[0.06] p-2.5">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-violet-glow">
+                    Proposed Hardware Concept
+                  </p>
+                  <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                    ESP32 node with temperature, EC, activity, rumination, and milk-yield sensors.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-cyan-glow/25 bg-cyan-glow/[0.06] p-2.5">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-cyan-glow">
+                    Simulated Web Demo & App
+                  </p>
+                  <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                    Flutter monitoring app + simulated website demo for real-time cattle health visualization & risk alerts.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
+              {p.tags.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -187,6 +255,29 @@ function ContactPanel() {
   );
 }
 
+function EducationPanel() {
+  return (
+    <div className="space-y-3">
+      {EDUCATION.map((e) => (
+        <div key={e.institution} className="glass rounded-xl p-4">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2">
+              <GraduationCap size={18} className="text-cyan-glow" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-violet-glow">
+                {e.period}
+              </span>
+            </div>
+            <span className="font-mono text-[10px] text-slate-400">{e.location}</span>
+          </div>
+          <h4 className="font-display text-base font-semibold text-white">{e.institution}</h4>
+          <p className="text-cyan-glow text-sm mt-0.5">{e.degree}</p>
+          <p className="text-slate-300 text-xs mt-1.5 font-medium">{e.detail}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const PANEL_ICONS: Record<DeskTargetId, LucideIcon> = {
   about: Monitor,
   skills: Code2,
@@ -194,6 +285,7 @@ const PANEL_ICONS: Record<DeskTargetId, LucideIcon> = {
   achievements: Trophy,
   contact: Phone,
   resume: FileText,
+  education: GraduationCap,
 };
 
 const PANELS: Record<DeskTargetId, PanelContent> = {
@@ -227,6 +319,12 @@ const PANELS: Record<DeskTargetId, PanelContent> = {
     highlight: 'together',
     body: <ContactPanel />,
   },
+  education: {
+    eyebrow: 'Education',
+    title: 'Academic',
+    highlight: 'journey',
+    body: <EducationPanel />,
+  },
   resume: {
     eyebrow: 'Resume',
     title: 'Download my',
@@ -259,17 +357,29 @@ const PANELS: Record<DeskTargetId, PanelContent> = {
  */
 export function DeskInfoPanel({
   target,
+  projectIndex,
+  skillGroupIndex,
   onClose,
 }: {
   target: DeskTargetId;
+  projectIndex?: number;
+  skillGroupIndex?: number;
   onClose: () => void;
 }) {
   const panel = PANELS[target];
   const isResume = target === 'resume';
   const Icon = PANEL_ICONS[target];
+  const body =
+    target === 'projects' ? (
+      <ProjectsPanel activeIndex={projectIndex} />
+    ) : target === 'skills' ? (
+      <SkillsPanel activeIndex={skillGroupIndex} />
+    ) : (
+      panel.body
+    );
 
   return (
-    <div className="pointer-events-auto absolute right-0 top-0 h-full w-full sm:w-[440px] lg:w-[500px] z-20">
+    <div className="pointer-events-auto absolute right-0 top-0 h-full w-full sm:w-[440px] lg:w-[500px] z-30">
       <div
         className="h-full overflow-y-auto overscroll-contain animate-[slideInRight_0.45s_cubic-bezier(0.16,1,0.3,1)_forwards]"
         style={{
@@ -324,7 +434,7 @@ export function DeskInfoPanel({
           </div>
 
           {/* Body */}
-          <div>{panel.body}</div>
+          <div>{body}</div>
 
           {/* Footer hint for non-resume panels */}
           {!isResume && (

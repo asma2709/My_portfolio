@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
-import { OrbitControls, Environment } from '@react-three/drei';
+import { OrbitControls, Environment, Lightformer } from '@react-three/drei';
 import { ParticleField } from './ParticleField';
 import { DeskCamera, type CameraTarget } from './DeskCamera';
 import {
@@ -49,7 +49,14 @@ export function DigitalDeskScene({
     <Canvas
       shadows
       camera={{ position: [0, 3.2, 7.5], fov: 50, near: 0.1, far: 100 }}
-      gl={{ antialias: true, alpha: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}
+      gl={{
+        antialias: true,
+        alpha: false,
+        powerPreference: 'default',
+        failIfMajorPerformanceCaveat: false,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.1,
+      }}
       onCreated={({ gl }) => gl.setClearColor(new THREE.Color('#05060f'))}
       dpr={[1, 1.6]}
     >
@@ -78,8 +85,11 @@ export function DigitalDeskScene({
         {/* Far back accent */}
         <pointLight position={[0, 2.5, -3.4]} intensity={12} color="#22d3ee" distance={18} decay={2} />
 
-        {/* Environment for metallic reflections */}
-        <Environment preset="night" />
+        {/* Procedural environment for metallic reflections */}
+        <Environment resolution={128}>
+          <Lightformer form="rect" intensity={2} color="#a855f7" position={[-6, 4, 2]} scale={[8, 4, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={1.8} color="#22d3ee" position={[6, 3, 2]} scale={[8, 4, 1]} target={[0, 0, 0]} />
+        </Environment>
 
         {/* Scene contents */}
         <RoomWalls />

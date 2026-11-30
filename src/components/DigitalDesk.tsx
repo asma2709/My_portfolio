@@ -4,7 +4,7 @@ import type { DeskTargetId } from '@/three/InteractiveObject';
 import type { DeskSelection } from '@/three/DigitalDeskScene';
 
 const TARGET_CAMERA: Record<
-  DeskTargetId,
+  Exclude<DeskTargetId, 'education'>,
   { focus: [number, number, number]; look: [number, number, number] }
 > = {
   about: { focus: [-2.2, 0.4, 2.2], look: [-2.2, 0.3, -1.2] },
@@ -78,6 +78,7 @@ export function DigitalDesk({ onBackHome }: { onBackHome: () => void }) {
       <DeskQuickNav
         activeId={selection?.id ?? null}
         onSelect={(id) => {
+          if (id === 'education') return;
           const cam = TARGET_CAMERA[id];
           handleSelect(id, cam.focus, cam.look);
         }}

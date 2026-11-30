@@ -62,7 +62,12 @@ export function CinematicIntro({ onEnter }: { onEnter: () => void }) {
       {/* 3D Canvas */}
       <Canvas
         camera={{ position: [0, 0, 14], fov: 50, near: 0.1, far: 100 }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{
+          antialias: true,
+          alpha: false,
+          powerPreference: 'default',
+          failIfMajorPerformanceCaveat: false,
+        }}
         onCreated={({ gl }) => {
           gl.setClearColor(new THREE.Color('#05060f'));
         }}

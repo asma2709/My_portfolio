@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, Monitor } from 'lucide-react';
+import { Menu, X, Compass } from 'lucide-react';
 import { NAV_LINKS, PERSONAL } from '@/data/portfolio';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolled } from '@/hooks/useScrolled';
@@ -62,8 +62,8 @@ export function Navbar({ onOpenDesk }: { onOpenDesk?: () => void }) {
               onClick={onOpenDesk}
               className="inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan-glow/10 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-cyan-glow/20 hover:border-cyan-glow/70"
             >
-              <Monitor size={15} />
-              3D Desk
+              <Compass size={15} />
+              3D Universe
             </button>
           )}
           <button
@@ -114,7 +114,7 @@ export function Navbar({ onOpenDesk }: { onOpenDesk?: () => void }) {
                 }}
                 className="w-full text-left rounded-lg bg-cyan-glow/10 px-4 py-3 text-sm font-medium text-cyan-glow"
               >
-                3D Digital Desk →
+                Enter 3D Universe →
               </button>
             </li>
           )}

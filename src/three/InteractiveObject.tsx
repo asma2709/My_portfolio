@@ -8,7 +8,8 @@ export type DeskTargetId =
   | 'skills'
   | 'achievements'
   | 'contact'
-  | 'resume';
+  | 'resume'
+  | 'education';
 
 export type InteractiveObjectProps = {
   children: ReactNode;

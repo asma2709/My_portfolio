@@ -1,4 +1,4 @@
-import { ArrowDown, MapPin, Sparkles, Monitor } from 'lucide-react';
+import { ArrowDown, MapPin, Sparkles, Compass } from 'lucide-react';
 import { PERSONAL } from '@/data/portfolio';
 
 export function Hero({ onOpenDesk }: { onOpenDesk?: () => void }) {
@@ -74,8 +74,8 @@ export function Hero({ onOpenDesk }: { onOpenDesk?: () => void }) {
               onClick={onOpenDesk}
               className="group inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan-glow/10 px-7 py-3.5 font-medium text-white transition-all hover:bg-cyan-glow/20 hover:border-cyan-glow/70"
             >
-              <Monitor size={18} className="text-cyan-glow" />
-              Enter Digital Desk
+              <Compass size={18} className="text-cyan-glow" />
+              Enter 3D Universe
             </button>
           )}
           <button
